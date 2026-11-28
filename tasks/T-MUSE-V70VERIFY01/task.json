@@ -1,0 +1,10 @@
+{
+  "id": "T-MUSE-V70VERIFY01",
+  "type": "agent",
+  "target": "muse1",
+  "nonce": "NONCE-MUSE-V70VERIFY01-20261128",
+  "timeout": 1800,
+  "created": "2026-11-28T04:18:16Z",
+  "note": "rc52+v70 production artifact independent verification",
+  "files": {"prompt.md": "8b088e5268174c38cc33cbe71ea774e7d5d98cbd0c37628e495c4b6742c6a0bc"}
+}
