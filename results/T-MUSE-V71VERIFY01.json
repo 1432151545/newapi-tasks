@@ -1,0 +1,52 @@
+{
+  "task": "T-MUSE-V71VERIFY01",
+  "status": "done",
+  "exit": 1,
+  "nonce": "NONCE-MUSE-V71VERIFY01-20261130",
+  "host": "htch-runtime",
+  "executor": "muse2",
+  "ts": "2026-11-29T23:04:28Z",
+  "overall_result": "17/18 assertions PASS; FAIL: v71-key-level-recovery marker count 2 (expected 4, triple-checked). Download/hash/version all match; behavior bench P1-P6 all PASS; regression R1-R3 all PASS.",
+  "tests_summary": "17/18: download_verify, version, patch_markers (1 fail), behavior P1-P6, regression R1-R3",
+  "key_assertions": {
+    "gz_size_match": true,
+    "gz_sha_match": true,
+    "bin_size_match": true,
+    "bin_sha_match": true,
+    "version_flag": "v1.0.0-rc.52",
+    "go_version_embedded": "go1.26.10",
+    "patch_markers": {
+      "v71-key-level-recovery": 2,
+      "reapplyEmptyResponseRefund": 1,
+      "MarkUserSubscriptionsExhausted": 1,
+      "upstreamHungWithoutFirstByte": 1
+    },
+    "patch_markers_expected": {
+      "v71-key-level-recovery": 4,
+      "others": ">=1"
+    },
+    "behavior_bench": {
+      "P1": "PASS: channel_test id=17 (22:59:09 UTC) status=succeeded, result tested=1 succeeded=1 failed=0 disabled=0 enabled=1",
+      "P2": "PASS: index3 gone from multi_key_status_list, final {\"1\":3,\"2\":2}",
+      "P3": "PASS: index1 still 3; probed 23:00:24/23:01:39/23:02:39/23:03:39 UTC, mock 429 each time, not restored",
+      "P4": "PASS: index2 still 2; mock log shows key2 never probed",
+      "P5": "PASS: channel status=1 at seed, 22:58:57, 23:00:51, 23:04:04 UTC",
+      "P6": "PASS: log 22:59:09 UTC 'v71-key-level-recovery: channel_id=1 restored auto-disabled multi-key index=3'"
+    },
+    "regression_bench": {
+      "R1": "PASS: channel status 3 -> 1",
+      "R2": "PASS: multi_key_status_list {} (all 4 keys gone)",
+      "R3": "PASS: no panic/FATAL in bench2 log (bench1 log also clean)"
+    }
+  },
+  "anomalies": [
+    "v71-key-level-recovery occurs 2x in binary, expected 4 (only two format strings present: 'restored auto-disabled multi-key index=%d' and 'failed to restore key: channel_id=%d, index=%d, error=%v'); behavior itself works (P6 log line fired, index3 recovered)",
+    "bench2: index=0 recovery produced no per-key log line (only index=1/2/3 lines); all 4 keys still left the disabled list (R2 PASS)",
+    "channel create API quirk: POST /api/channel/ needs {\"channel\": {...}, \"mode\": \"single\"} (flat object -> 'channel cannot be empty'; no mode -> 'Unsupported add mode'); server does not auto-detect multi-key on create (is_multi_key=false, multi_key_size=0); channel_info seeded directly in SQLite per task spec, verified via API, no restart needed"
+  ],
+  "known_issues": [
+    "v71-key-level-recovery marker count 2 vs expected 4 (see anomalies)"
+  ],
+  "executor_note": "muse1 task executed by muse2 as a one-off test at the user's explicit request (2026-11-30); target filter overridden by user",
+  "archived_at": "2026-11-29T23:06:39Z"
+}
