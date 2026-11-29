@@ -1,0 +1,10 @@
+{
+  "id": "T-MUSE-V71VERIFY01",
+  "type": "agent",
+  "target": "muse1",
+  "nonce": "NONCE-MUSE-V71VERIFY01-20261130",
+  "timeout": 1800,
+  "created": "2026-11-29T19:12:40Z",
+  "note": "rc52+v71 multi-key per-key auto recovery: download, sha, patch markers, behavior bench + regression",
+  "files": {"prompt.md": "b1cd9853e246be62fb28e33110806a6d384410cd4ee324e17617243f586e1f24"}
+}
