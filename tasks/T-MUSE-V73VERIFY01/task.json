@@ -1,0 +1,10 @@
+{
+  "id": "T-MUSE-V73VERIFY01",
+  "type": "agent",
+  "target": "muse1",
+  "nonce": "NONCE-MUSE-V73VERIFY01-20261218",
+  "timeout": 1800,
+  "created": "2026-12-18T01:50:00Z",
+  "note": "rc53+v73: task local rejection fix + default zh + v71 regression",
+  "files": {"prompt.md": "80da6997830621bf2c8cfd5a854773f7f3db32504782a237ecc86be133236f9f"}
+}
