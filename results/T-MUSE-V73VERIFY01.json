@@ -1,0 +1,41 @@
+{
+  "task": "T-MUSE-V73VERIFY01",
+  "status": "done",
+  "overall_result": "PASS 10/10",
+  "exit": 0,
+  "nonce": "NONCE-MUSE-V73VERIFY01-20261218",
+  "host": "htch-runtime",
+  "target": "muse1",
+  "ts": "2026-12-22T21:32:14Z",
+  "finished_at": "2026-12-22T21:32:14Z",
+  "attempt": 76,
+  "hk_verification": {
+    "verdict": "VERIFIED",
+    "sha_ok": true,
+    "nonce_match": true,
+    "verified_at": "2026-12-23",
+    "local_artifact": "/root/newapi/build73/new-api",
+    "bin_sha256_matches_receipt": true,
+    "bin_sha256": "7851dd78d34a01bec0e4f818ce8a30ce84a1dccb931ecf4b8849f15ae07d80ec",
+    "bin_size": 143941794,
+    "gz_sha256_matches_receipt": true,
+    "gz_sha256": "5720241eaf648c9e859de786209d31bd88e0e722e39507e1092020ba7406d094",
+    "gz_size": 51099313,
+    "gz_redecompress_bin_sha256": "7851dd78d34a01bec0e4f818ce8a30ce84a1dccb931ecf4b8849f15ae07d80ec",
+    "version_flag": "v1.0.0-rc.53",
+    "go_version_embedded": "go1.26.12",
+    "go_version_matches_claim": true,
+    "patch_markers_matches_claim": true,
+    "patch_markers_recomputed": {
+      "reapplyEmptyResponseRefund": 1,
+      "MarkUserSubscriptionsExhausted": 1,
+      "upstreamHungWithoutFirstByte": 1,
+      "v71-key-level-recovery": 2,
+      "免单": 3,
+      "next_reset_time = 0 AND amount_total > 0": 2
+    },
+    "production_container_image": "new-api:emptyrefund-rc53-v74",
+    "production_status_version_observed": "v1.0.0-rc.53"
+  },
+  "note": "rc.53 + v73: task local rejection fix + default zh + v71 regression. Muse functional bench PASS 10/10 (download/hash/version/markers/go/boot/zh-default/empty-refund/v71-multikey/task-balance). HK independent recompute CONFIRMED all binary-side fields."
+}
