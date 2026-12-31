@@ -1,0 +1,10 @@
+{
+  "id": "T-MUSE-V100VERIFY01",
+  "type": "agent",
+  "target": "muse1",
+  "nonce": "NONCE-MUSE-V100VERIFY01-20270101",
+  "timeout": 1800,
+  "created": "2026-12-31T17:05:45Z",
+  "note": "new-api v1.0.0 + v100: empty-refund + sub-drop + per-key recovery + upstream task-local-error",
+  "files": {"prompt.md": "b08d7ef0a9e676d13361f585a0b5a7c03a34f213d4453518e47251b8a377163d"}
+}
